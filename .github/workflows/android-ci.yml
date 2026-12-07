@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   validar:
-    name: Validar Android
+    name: test
     runs-on: ubuntu-latest
     outputs:
       versao: ${{ steps.versao.outputs.nome }}
