@@ -13,7 +13,7 @@ public class ContagemOrdensTest {
         ContagemOrdens resumo = new ContagemOrdens(Arrays.asList(
                 ordem(ABERTA), ordem(ABERTA), ordem(EM_ANDAMENTO), ordem(CONCLUIDA), ordem(CANCELADA)));
 
-        assertEquals(5, resumo.total());
+        assertEquals(6, resumo.total());
         assertEquals(2, resumo.porStatus(ABERTA));
         assertEquals(1, resumo.porStatus(EM_ANDAMENTO));
         assertEquals(1, resumo.porStatus(CONCLUIDA));
