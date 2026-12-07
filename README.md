@@ -111,7 +111,22 @@ O workflow `.github/workflows/android-ci.yml` executa em Pull Requests e pushes
 na `main`. O check `test` executa Android Lint, testes unitários e compilação do
 APK. O check `Validar Docker` valida a API em container.
 
-A regra ativa da `main` exige Pull Request e o check `test` aprovado antes do
-merge, inclusive para administradores, sem atores com permissão de bypass.
+Para concluir a proteção, a regra ativa da `main` deve exigir Pull Request e
+o check `test` aprovado antes do merge, inclusive para administradores, sem
+atores com permissão de bypass. Em **Settings → Rules → Rulesets**, edite
+`Pull_Request_Main`, adicione **Require status checks to pass → test** e
+mantenha a lista **Bypass** vazia.
 Uma falha de teste deve ser corrigida no mesmo PR; o novo commit precisa passar
 novamente pela CI. O badge acima acompanha a execução na `main`.
+
+
+### Evidência do desafio em equipe
+
+- [PR da atividade #33](https://github.com/BentoDuarte/PIMobileS4/pull/33).
+- [Execução vermelha](https://github.com/BentoDuarte/PIMobileS4/actions/runs/47857523648):
+  `ContagemOrdensTest` esperava 6 para uma lista com 5 ordens;
+  8 testes executados, 1 falhou. A expectativa foi corrigida para 5 no mesmo PR.
+- O badge acompanha a `main`; o histórico do PR preserva o vermelho e a execução
+  da correção. A tentativa de configurar a proteção via API foi recusada com
+  HTTP 403. Até a configuração administrativa, o estado observado foi
+  `UNSTABLE`, e não `BLOCKED`: isso não comprova bloqueio por check obrigatório.
