@@ -1,5 +1,7 @@
 # PIMobileS4
 
+[![CI](https://github.com/BentoDuarte/PIMobileS4/actions/workflows/android-ci.yml/badge.svg?branch=main)](https://github.com/BentoDuarte/PIMobileS4/actions/workflows/android-ci.yml)
+
 O PIMobileS4 é um aplicativo Android para acompanhar ordens de serviço. Você pode criar uma ordem pelo app ou recebê-la por e-mail usando a API Spring Boot. As duas formas gravam no mesmo Cloud Firestore. Cada conta vê suas próprias ordens e seu histórico.
 
 ## Como o sistema funciona
@@ -101,3 +103,15 @@ A série começa em `2.0.0`. Depois disso, o workflow usa a última tag `2.x.y` 
 O código de versão do APK é o número da execução mais um. Para que o APK acesse o Firebase, configure o secret `GOOGLE_SERVICES_JSON` com o conteúdo do arquivo do Android. O workflow lê esse secret nos builds de `main`.
 
 O job **Validar Docker** executa os testes da API Spring Boot durante o build da imagem, inicia o contêiner com credenciais fictícias e verifica se `GET /status` responde. A validação desativa o agendamento e não consulta o IMAP nem grava no Firestore.
+
+
+## CI e proteção da main
+
+O workflow `.github/workflows/android-ci.yml` executa em Pull Requests e pushes
+na `main`. O check `test` executa Android Lint, testes unitários e compilação do
+APK. O check `Validar Docker` valida a API em container.
+
+A regra ativa da `main` exige Pull Request e o check `test` aprovado antes do
+merge, inclusive para administradores, sem atores com permissão de bypass.
+Uma falha de teste deve ser corrigida no mesmo PR; o novo commit precisa passar
+novamente pela CI. O badge acima acompanha a execução na `main`.
