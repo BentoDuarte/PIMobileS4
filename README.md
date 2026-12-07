@@ -132,3 +132,18 @@ O badge acima acompanha a execução na `main`.
   bypass. O registro preserva a evidência mesmo após a correção do teste.
 - A expectativa correta (5) foi restaurada no mesmo PR. O histórico de checks
   do PR #34 registra a execução da correção; o merge ocorre somente após verde.
+
+
+### Testes automatizados de importação de pedidos
+
+`RascunhoPedidoTest` cobre, entre outros, estes três cenários:
+
+| Teste | Comportamento verificado |
+| --- | --- |
+| `entradaNulaProduzRascunhoVazio` | Entrada nula produz campos vazios sem erro. |
+| `descartaTelefoneComTextoSemPerderDescricao` | Um telefone com texto é descartado e os dados do pedido são preservados. |
+| `limiteDeTextoNaoDivideEmojiAoMeio` | O limite de 20.000 unidades UTF-16 preserva emojis completos e evita cortar um par substituto ao meio. |
+
+Execute com `./gradlew testDebugUnitTest`. A CI executa a suíte no check
+obrigatório `test` e disponibiliza o artefato **testes-unitarios-android** com
+os resultados XML e o relatório HTML, tanto em PRs quanto na `main`.
