@@ -23,4 +23,38 @@ public class RascunhoPedidoTest {
         assertEquals("", pedido.cliente);
         assertEquals("Impressora travada\nFica no segundo andar.", pedido.descricao);
     }
+
+    @Test public void entradaNulaProduzRascunhoVazio() {
+        RascunhoPedido pedido = RascunhoPedido.aPartirDoTexto(null);
+
+        assertEquals("", pedido.titulo);
+        assertEquals("", pedido.cliente);
+        assertEquals("", pedido.telefone);
+        assertEquals("", pedido.email);
+        assertEquals("", pedido.descricao);
+    }
+
+    @Test public void descartaTelefoneComTextoSemPerderDescricao() {
+        RascunhoPedido pedido = RascunhoPedido.aPartirDoTexto(
+                "Assunto: Impressora travada\nTelefone: ligar depois das 18h\n"
+                        + "Descrição: Papel preso na bandeja.");
+
+        assertEquals("", pedido.telefone);
+        assertEquals("Impressora travada", pedido.titulo);
+        assertEquals("Papel preso na bandeja.", pedido.descricao);
+    }
+
+    @Test public void limiteDeTextoNaoDivideEmojiAoMeio() {
+        String prefixo = "a".repeat(RascunhoPedido.MAX_TEXTO - 1);
+        String textoLongo = prefixo + "\uD83D\uDE00";
+
+        String limitado = RascunhoPedido.limitarTexto(textoLongo);
+
+        assertEquals(prefixo, limitado);
+        assertEquals(RascunhoPedido.MAX_TEXTO - 1, limitado.length());
+        // Um emoji completo que cabe no limite deve ser preservado.
+        String textoNoLimite = "a".repeat(RascunhoPedido.MAX_TEXTO - 2) + "\uD83D\uDE00";
+        assertEquals(textoNoLimite, RascunhoPedido.limitarTexto(textoNoLimite));
+    }
+
 }

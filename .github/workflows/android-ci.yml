@@ -78,6 +78,16 @@ jobs:
       - name: Testes unitarios
         run: ./gradlew testDebugUnitTest
 
+      - name: Disponibilizar relatorio de testes unitarios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testes-unitarios-android
+          path: |
+            app/build/test-results/testDebugUnitTest/*.xml
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+
       - name: Compilacao
         run: ./gradlew assembleDebug
 
