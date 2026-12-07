@@ -111,22 +111,24 @@ O workflow `.github/workflows/android-ci.yml` executa em Pull Requests e pushes
 na `main`. O check `test` executa Android Lint, testes unitários e compilação do
 APK. O check `Validar Docker` valida a API em container.
 
-Para concluir a proteção, a regra ativa da `main` deve exigir Pull Request e
-o check `test` aprovado antes do merge, inclusive para administradores, sem
-atores com permissão de bypass. Em **Settings → Rules → Rulesets**, edite
-`Pull_Request_Main`, adicione **Require status checks to pass → test** e
-mantenha a lista **Bypass** vazia.
-Uma falha de teste deve ser corrigida no mesmo PR; o novo commit precisa passar
-novamente pela CI. O badge acima acompanha a execução na `main`.
-
+A regra `Pull_Request_Main` está ativa para a branch padrão e exige Pull Request
+com o check `test` do GitHub Actions aprovado. A lista de bypass está vazia:
+a exigência também vale para administradores. Uma falha de teste deve ser
+corrigida no mesmo PR; o novo commit precisa passar novamente pela CI.
+O badge acima acompanha a execução na `main`.
 
 ### Evidência do desafio em equipe
 
-- [PR da atividade #33](https://github.com/BentoDuarte/PIMobileS4/pull/33).
-- [Execução vermelha](https://github.com/BentoDuarte/PIMobileS4/actions/runs/47857523648):
-  `ContagemOrdensTest` esperava 6 para uma lista com 5 ordens;
-  8 testes executados, 1 falhou. A expectativa foi corrigida para 5 no mesmo PR.
-- O badge acompanha a `main`; o histórico do PR preserva o vermelho e a execução
-  da correção. A tentativa de configurar a proteção via API foi recusada com
-  HTTP 403. Até a configuração administrativa, o estado observado foi
-  `UNSTABLE`, e não `BLOCKED`: isso não comprova bloqueio por check obrigatório.
+- [PR #33](https://github.com/BentoDuarte/PIMobileS4/pull/33): workflow com o check
+  `test`, badge e primeira demonstração de falha/correção.
+- [PR #34](https://github.com/BentoDuarte/PIMobileS4/pull/34): demonstração após
+  a configuração do check obrigatório, incluindo administradores.
+- [CI vermelha com proteção ativa](https://github.com/BentoDuarte/PIMobileS4/actions/runs/47861018449):
+  a expectativa de `ContagemOrdensTest` foi alterada temporariamente de 5 para 6.
+  O check `test` falhou e o GitHub retornou **BLOCKED** para o merge, enquanto
+  `Validar Docker` passou.
+- [Registro da API do GitHub](docs/desafio-ci/vermelho-bloqueado.json): estado
+  bloqueado, SHA do commit, resultados dos checks e configuração da regra sem
+  bypass. O registro preserva a evidência mesmo após a correção do teste.
+- A expectativa correta (5) foi restaurada no mesmo PR. O histórico de checks
+  do PR #34 registra a execução da correção; o merge ocorre somente após verde.
